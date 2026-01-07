@@ -1,1 +1,1 @@
-# Resume - IT-Security-Manager
+# Resume - IT Security-Manager
