@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary: #1e3a8a; /* Navy Blue */
+    --accent: #2563eb;
+    --text-main: #1f2937;
+    --text-light: #4b5563;
+    --bg: #f3f4f6;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 40px 15px;
+}
+
+.resume-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 60px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border-radius: 4px;
+}
+
+/* Header */
+header {
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    letter-spacing: -1px;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.contact-grid a { color: inherit; text-decoration: none; }
+.contact-grid i { color: var(--accent); margin-right: 8px; }
+
+/* Sections */
+.section-title {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--primary);
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 5px;
+    display: block;
+}
+
+section { margin-bottom: 35px; }
+
+/* Job Experience */
+.job { margin-bottom: 25px; }
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.job-header h3 { font-size: 1.15rem; color: var(--text-main); }
+.company { font-weight: 600; color: var(--accent); }
+.job-meta { font-size: 0.9rem; color: var(--text-light); font-style: italic; }
+
+ul { list-style: none; }
+ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+ul li::before {
+    content: "•";
+    color: var(--accent);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* Skills */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.skill-category {
+    background: #f9fafb;
+    padding: 12px;
+    border-left: 3px solid var(--accent);
+    font-size: 0.9rem;
+}
+
+/* Layout */
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .resume-container { padding: 30px; }
+    .job-header, .two-column, .skills-grid { 
+        flex-direction: column; 
+        grid-template-columns: 1fr; 
+    }
+    .job-meta { margin-top: 5px; }
+}
+
+/* Print Optimization */
+@media print {
+    body { background: white; padding: 0; }
+    .resume-container { box-shadow: none; max-width: 100%; padding: 0; }
+    .contact-grid i { display: none; }
+}
